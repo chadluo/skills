@@ -2,7 +2,7 @@
 
 ## Where instructions go
 
-- `SKILL.md`: instructions that apply to all models and runtimes, including the coordinator, which can be a Claude or an OpenAI model. Do not name a model or runtime here, except in the links to the runtime files.
+- `SKILL.md`: instructions that apply to all models and agent runtimes, including the coordinator, which can be a Claude or an OpenAI model. Do not name a model or an agent runtime (Claude Code, Codex) here, except in the links to the runtime files. The Herdr commands stay here.
 - `references/claude-code.md` and `references/codex.md`: launch flags, roles, handoff wording, and model notes for one runtime.
 - Write a separate note for each model only when the models of one provider behave significantly differently (for example Opus and Fable). Otherwise, write one note that applies to all of the provider's models.
 
