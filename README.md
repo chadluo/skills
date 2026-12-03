@@ -18,6 +18,15 @@ Prompting rules come from the
 (GPT-6 and Claude 5 families, Oct 2026). Checked against Codex CLI 0.163.0, Claude Code 2.1.302, hc 0.1.17 and herdr
 0.9.5. Recheck when models or CLIs change.
 
+## rex-pr-review
+
+The same writer and reviewer loop as `herdr-pr-review`, in [Rex](https://www.superlogical.com/rex/). The coordinator splits its
+own tab into a writer pane and a reviewer pane, so you can see all agents of one task. Agents report their state
+(`working`, `done`, `blocked`) to Rex, and the coordinator waits on that state and the reply file.
+
+The two skills do not depend on each other, because Rex and Herdr are different apps. Their general rules are the
+same, and you change them in both. Checked against Rex 0.1.0-preview.25, Claude Code 2.1.335 and Codex 0.173.0.
+
 ## web-brutalism
 
 Build UIs with browser-native default styles. The browser renders form controls, typography and interactive elements

@@ -44,13 +44,13 @@ App-mode rules:
 - Read the screen before any retry. A first message can take 30 seconds or more to appear, and a blind resend makes a duplicate.
 - Early stop: the agent is at an empty prompt, but its reply file for the round does not exist. Send one message that names the open items and tells it to continue. Send at most two such messages per round, then report to the user, because more nudges seldom help.
 - While an agent turn runs, wait with a tool call (app: `hc wait`; CLI: the wait command from `herdr --skill`). Do not end your turn to report progress, because the loop then stops. End your turn only for the stop conditions in the Review and fix loop or Completion.
-- Leave approval dialogs for the user. Exception: you may accept the folder-trust dialog at start for the pinned repo path.
+- Leave approval dialogs for the user. Exception: you may accept the folder-trust dialog at start for the pinned repo path and for `<run>`.
 
 ## Setup
 
 1. Pin: task or PR, repo path, base, merge-base SHA, head SHA, working-tree status, repo instructions, required verification. Continuation → read existing reviews and checks first; do not redo finished work. When the request authorizes the run, make reversible assumptions, record them in the ledger, and continue without asking.
 2. Per agent, record runtime + version, model, effort, permission policy, authorized actions. Mark a value verified only from visible status or config, else `unknown`.
-3. Assignments: honor the user's. Else give the reviewer the strongest model tier available, because a weaker reviewer misses defects. Prefer a different model family from the writer. Disclose any fallback. Reviewer effort, unless the user set it:
+3. Assignments: honor the user's. Else ask the user which model tier the reviewer uses, and state the cost trade-off. When the runtime notes name a minimum reviewer tier, do not go below it, because a weaker reviewer misses defects. Prefer a different model family from the writer. Disclose any fallback. Reviewer effort, unless the user set it:
    - medium or higher: concurrency, persistence, migrations, capture or media pipelines, purchases, large refactors.
    - low: small UI, copy, configuration.
 4. Agents:
@@ -75,7 +75,7 @@ App-mode rules:
 - State the authorized actions and precedence. Finish authorized work before asking questions; when you deviate or stop, cite the exact instruction or blocker.
 - State what done means and when to stop. Agents ask only the coordinator, which answers from the pinned task and decisions or asks the user. Reviewers record open questions about the writer's code as `hypothesis`; the writer answers in its next turn.
 - Scope: the task only. No extra files, abstractions, unrequested refactors, or code special-cased to pass tests.
-- Reply files: short plain bullets, no tables. Return the requested fields, then end the turn.
+- Reply files: return the requested fields, then end the turn.
 
 ## Writer handoff
 
@@ -118,7 +118,7 @@ First review is independent: the reviewer reads the full diff and related code b
 
 - Findings, blockers first: ID; P1/P2/P3; `file:line`; evidence label; trigger -> failure; broken invariant; fix direction.
 - Optional: at most three. Hypotheses: suspected failure + smallest confirming/refuting check.
-- Verdict: `clear` | `changes required` | `blocked`; exact head; required gaps as one short list. No boilerplate about checks that were never in scope.
+- Verdict: `clear` | `changes required` | `blocked`; exact head; required gaps as one short list.
 - Withdraw disproved findings explicitly. A clear trace needs no runtime reproduction.
 
 If a formal GitHub review is impossible (e.g. shared author account), keep the agent verdict and report the platform approval need separately.
@@ -155,4 +155,4 @@ Refresh the head, threads, review states, and required checks (review-only witho
 - Every blocker has a confirmed disposition; no outstanding change requests or required approvals.
 - Required checks pass and acceptance criteria are met. A gap in required verification keeps the run blocked.
 
-Make the report self-contained: describe each finding in plain words, not only by its ledger ID or round label, because the user has not seen the run files. Report: PR link, writer and reviewer runtimes, models, efforts (or `unknown`), final reviewed SHA, verification outcome, remaining optional suggestions or blockers, deferred and dropped findings, and device or runtime checks the review did not clear. Leave the PR open unless the user explicitly asked for a merge. When the user accepts the result, stop the agent terminals you started (app: `hc kill <name>; hc rm <name>`); never touch other terminals.
+Report: PR link, writer and reviewer runtimes, models, efforts (or `unknown`), final reviewed SHA, verification outcome, remaining optional suggestions or blockers, deferred and dropped findings, and device or runtime checks the review did not clear. Leave the PR open unless the user explicitly asked for a merge. When the user accepts the result, stop the agent terminals you started (app: `hc kill <name>; hc rm <name>`); never touch other terminals.
